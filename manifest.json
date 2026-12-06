@@ -1,0 +1,14 @@
+{
+  "name": "Pasaporte Ruta 100 • Córdoba",
+  "short_name": "Ruta 100",
+  "description": "Guía turística oficial de los 536 km de Ruta 100 en Córdoba, Argentina.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c2340",
+  "theme_color": "#0c2340",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "logo.jpeg", "sizes": "192x192", "type": "image/jpeg" },
+    { "src": "logo.jpeg", "sizes": "512x512", "type": "image/jpeg" }
+  ]
+}

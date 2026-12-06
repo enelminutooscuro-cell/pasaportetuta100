@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Pasaporte Ruta 100 — ¡Siempre un pueblo más!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=supabase2026" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0c2340" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <datalist id="lista-localidades-v"></datalist>
+
+  <header class="hero-banner">
+    <div class="hero-contenedor">
+      <div class="hero-logo-box">
+        <img src="logo.jpeg" alt="Logo Pasaporte Ruta 100" class="logo-principal" />
+      </div>
+      <div class="hero-texto">
+        <span class="etiqueta-superior">CÓRDOBA • ARGENTINA • 536 KM DE RECORRIDO</span>
+        <h1 class="frase-portada">¡Siempre un pueblo más!</h1>
+        <p class="bajada-portada">
+          Tu guía oficial de los <strong>536 km de la Ruta 100</strong>. Explorá recorridos, localidades serranas, puntos oficiales de sellado y beneficios exclusivos en comercios adheridos.
+        </p>
+
+        <div class="redes-hero">
+          <a href="https://www.instagram.com/pasaporteruta100" target="_blank" rel="noopener" class="btn-red">📸 Instagram: @pasaporteruta100</a>
+          <a href="mailto:pasaporteruta100@gmail.com" class="btn-red">✉️ Correo: pasaporteruta100@gmail.com</a>
+        </div>
+
+        <div class="accesos-principales-grid">
+          <div class="card-acceso-hero">
+            <div>
+              <h2>🧭 Para Turistas y Viajeros</h2>
+              <p>Explorá mapas por sector, localidades, lugares imperdibles, beneficios y puntos oficiales de sellado.</p>
+            </div>
+            <div class="acciones-acceso">
+              <a href="#pasaporte-mapa" class="btn-azul">Ver Recorridos y Localidades</a>
+              <a href="#seccion-sellado" class="btn-borde-oscuro">📍 Puntos de sellado</a>
+              <a href="#seccion-comprar-pasaporte" class="btn-borde-oscuro">📘 Dónde comprar el pasaporte</a>
+            </div>
+          </div>
+
+          <div class="card-acceso-hero">
+            <div>
+              <h2>🏪 Para Comercios y Emprendimientos</h2>
+              <p>Sumá tu establecimiento a la red oficial de Pasaporte Ruta 100 y recibí viajeros todo el año.</p>
+            </div>
+            <div class="acciones-acceso">
+              <a href="#seccion-adhesion-comercios" class="btn-dorado">Quiero adherir mi comercio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="aviso-beneficios-banner" aria-label="Cómo acceder a los beneficios">
+    <div class="aviso-beneficios-caja">
+      <h2>¡Disfrutá los beneficios de Pasaporte Ruta 100!</h2>
+      <p>No necesitás comprar ni presentar el pasaporte físico para acceder a los beneficios de nuestros comercios adheridos.</p>
+      <p>Simplemente mencioná <strong>«Pasaporte Ruta 100»</strong> al realizar tu reserva o antes de consumir y disfrutá de los beneficios ofrecidos, respetando las condiciones de cada establecimiento.</p>
+    </div>
+  </section>
+
+  <nav class="barra-sectores" aria-label="Sectores de la Ruta 100">
+    <button class="tab-sector activo" data-sector="todos">Toda la Ruta (536 km)</button>
+    <button class="tab-sector" data-sector="1">Sector 1: Noroeste Serrano</button>
+    <button class="tab-sector" data-sector="2">Sector 2: Valle de Traslasierra</button>
+    <button class="tab-sector" data-sector="3">Sector 3: Altas Cumbres y Calamuchita</button>
+    <button class="tab-sector" data-sector="4">Sector 4: Sur Serrano</button>
+    <button id="btn-logout-barra" class="btn-cerrar-sesion-barra oculto">🚪 Cerrar Sesión Admin</button>
+  </nav>
+
+  <main id="pasaporte-mapa" class="seccion-pasaporte">
+    <div class="libreta-abierta">
+      <div class="pagina-izquierda">
+        <div>
+          <div id="libreta-sello" class="sello-encabezado">— PASAPORTE RUTA 100 —</div>
+          <h2 id="libreta-titulo" class="titulo-libreta">Un camino,<br>muchos destinos</h2>
+          <div id="libreta-subtitulo" class="subtitulo-libreta-izq"></div>
+          <div class="linea-ornamental"></div>
+          <div id="libreta-parrafos" class="texto-libreta">
+            <p>La Ruta 100 te invita a descubrir una Córdoba diferente, a través de sus paisajes serranos, sus pueblos, su historia y su gente.</p>
+            <p>A lo largo del recorrido encontrarás caminos de montaña, ríos, rincones naturales, sabores regionales y localidades que conservan su propia identidad.</p>
+            <p>Cada tramo ofrece nuevas experiencias y lugares por conocer, a tu propio ritmo y sin apuros.</p>
+            <p>Este pasaporte te acompañará en el viaje. En cada localidad podrás reunir sellos que dejarán constancia de los lugares que visitaste.</p>
+          </div>
+          <p id="libreta-cita" class="cita-libreta">Porque lo importante no es solamente llegar, sino todo lo que descubrís en el camino.</p>
+        </div>
+
+        <div>
+          <svg viewBox="0 0 460 175" class="ilustracion-sierra-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="sombraSierra" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0c2340" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#0c2340" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <path d="M8,132 L68,78 L112,96 L168,48 L225,84 L282,56 L345,88 L402,64 L452,118 L452,135 L8,135 Z" fill="url(#sombraSierra)" stroke="#0c2340" stroke-width="1.2" opacity="0.7"/>
+            <path d="M168,48 L154,76 L174,94 L162,118 M282,56 L270,84 L286,105 M68,78 L58,104 L72,122 M402,64 L390,92 L404,114" fill="none" stroke="#0c2340" stroke-width="1" opacity="0.55"/>
+            <path d="M12,136 Q85,95 152,118 Q225,88 302,122 Q375,98 448,132" fill="none" stroke="#0c2340" stroke-width="1.3" opacity="0.75"/>
+            <path d="M18,142 L442,142" stroke="#0c2340" stroke-width="1.5"/>
+            <path d="M62,142 Q76,112 114,118 Q138,122 146,142 Z" fill="#eadcc0" stroke="#0c2340" stroke-width="1.4"/>
+            <path d="M134,142 Q154,104 198,112 Q226,118 234,142 Z" fill="#e4d3b0" stroke="#0c2340" stroke-width="1.4"/>
+            <path d="M332,142 C330,122 334,106 332,86 M332,106 L306,84 M332,98 L358,76 M332,114 L362,98" fill="none" stroke="#0c2340" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M286,84 Q276,68 296,60 Q306,44 332,46 Q358,44 368,60 Q388,68 376,86 Q366,98 346,94 Q332,102 316,94 Q296,98 286,84 Z" fill="#e7d8b9" fill-opacity="0.7" stroke="#0c2340" stroke-width="1.3"/>
+          </svg>
+          <div id="libreta-pie" class="pie-pagina-libreta">— CÓRDOBA • ARGENTINA —</div>
+        </div>
+      </div>
+
+      <div class="pagina-derecha">
+        <div class="cabecera-mapa-derecha">
+          <div>
+            <div id="mapa-titulo-der" class="titulo-mapa-ruta">Ruta 100</div>
+            <div id="mapa-subtitulo-der" class="subtitulo-mapa-ruta">Recorrido completo • 536 km</div>
+          </div>
+          <span class="ayuda-clic-mapa">👆 Tocá cualquier pueblo</span>
+        </div>
+
+        <!-- 0. MAPA RECORRIDO COMPLETO -->
+        <svg id="svg-mapa-todos" viewBox="0 0 470 770" class="mapa-svg-completo" aria-label="Mapa completo Ruta 100">
+          <g fill="none" stroke="#0c2340" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+            <path d="M322,52 L364,22 L396,42 L428,24 L462,48" stroke-width="1.3"/>
+            <path d="M95,104 L145,74 L188,92 L242,66 L296,94" stroke-width="1.2"/>
+            <path d="M276,222 L336,184 L384,210 L424,188 L460,216" stroke-width="1.25"/>
+            <path d="M22,368 L74,334 L120,358 L162,338" stroke-width="1.2"/>
+            <path d="M28,468 L84,432 L134,458 L178,440" stroke-width="1.2"/>
+            <path d="M378,462 L416,436 L456,460" stroke-width="1.15"/>
+            <path d="M44,644 L106,608 L158,634 L206,612" stroke-width="1.2"/>
+            <path d="M14,756 L92,734 L175,752 L262,732 L352,750 L452,736" stroke-width="1.2"/>
+          </g>
+          <g transform="translate(412, 112)" fill="#0c2340" stroke="#0c2340">
+            <polygon points="0,-24 4,-4 24,0 4,4 0,24 -4,4 -24,0 -4,-4" fill="none" stroke-width="1.2"/>
+            <polygon points="0,-24 3,0 0,0" fill="#0c2340"/><polygon points="0,24 -3,0 0,0" fill="#0c2340"/>
+            <polygon points="24,0 0,3 0,0" fill="#0c2340"/><polygon points="-24,0 0,-3 0,0" fill="#0c2340"/>
+            <text x="0" y="-28" text-anchor="middle" font-family="Lora, serif" font-size="11" font-weight="bold" stroke="none">N</text>
+            <text x="0" y="37" text-anchor="middle" font-family="Lora, serif" font-size="11" font-weight="bold" stroke="none">S</text>
+            <text x="32" y="4" text-anchor="middle" font-family="Lora, serif" font-size="11" font-weight="bold" stroke="none">E</text>
+            <text x="-32" y="4" text-anchor="middle" font-family="Lora, serif" font-size="11" font-weight="bold" stroke="none">O</text>
+          </g>
+          <path d="M295,55 L245,88 L225,112 L228,142 L222,168 L212,195 L220,222 L218,245 L205,272 L212,298 L228,318 L235,332 L238,352 L236,372 L226,392 L222,412 L222,430 L218,452 L212,472 L212,492 L208,512 L195,532 M228,318 L252,315 L315,298 L352,312 L348,338 L368,365 L368,388 L355,412 L345,428 L345,452 L356,472 L358,492 L372,512 L370,532 L362,552 L352,572 L342,592 L332,612 L310,632 L285,642 L272,662 L268,682 L262,702 L245,718 L185,725 M245,718 L340,712 L372,725" fill="none" stroke="#0c2340" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M220,222 L175,222 M228,392 L248,386 M368,388 L352,395 M345,452 L332,458" fill="none" stroke="#0c2340" stroke-width="2" />
+          <g transform="translate(192, 106)"><rect width="30" height="26" rx="6" fill="#fdf8ee" stroke="#0c2340" stroke-width="2"/><text x="15" y="17" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="11" fill="#0c2340">100</text></g>
+          <g transform="translate(362, 422)"><rect width="30" height="26" rx="6" fill="#fdf8ee" stroke="#0c2340" stroke-width="2"/><text x="15" y="17" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="11" fill="#0c2340">100</text></g>
+          <g transform="translate(278, 610)"><rect width="30" height="26" rx="6" fill="#fdf8ee" stroke="#0c2340" stroke-width="2"/><text x="15" y="17" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="11" fill="#0c2340">100</text></g>
+          <g transform="translate(290, 696)"><rect width="30" height="26" rx="6" fill="#fdf8ee" stroke="#0c2340" stroke-width="2"/><text x="15" y="17" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="11" fill="#0c2340">100</text></g>
+
+          <g class="nodo-pueblo" data-sector="1" data-pueblo="Cruz del Eje" transform="translate(295, 55)"><circle r="5.5"/><text x="10" y="4">Cruz del Eje</text></g>
+          <g class="nodo-pueblo" data-sector="1" data-pueblo="Villa de Soto" transform="translate(245, 88)"><circle r="5"/><text x="10" y="4">V. de Soto</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="1" data-pueblo="La Higuera" transform="translate(225, 112)"><circle r="3.5"/><text x="10" y="4">La Higuera</text></g>
+          <g class="nodo-pueblo" data-sector="1" data-pueblo="San Carlos Minas" transform="translate(228, 142)"><circle r="5"/><text x="10" y="4">San Carlos Minas</text></g>
+          <g class="nodo-pueblo" data-sector="1" data-pueblo="Salsacate" transform="translate(222, 168)"><circle r="5"/><text x="10" y="4">Salsacate</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="1" data-pueblo="Taninga" transform="translate(212, 195)"><circle r="3.5"/><text x="10" y="4">Taninga</text></g>
+          <g class="nodo-pueblo" data-sector="1" data-pueblo="Tala Cañada" transform="translate(220, 222)"><circle r="4.5"/><text x="10" y="4">Tala Cañada</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="1" data-pueblo="Las Palmas" transform="translate(175, 222)"><circle r="3.5"/><text x="-8" y="-6" text-anchor="end">Las Palmas</text></g>
+          <g class="nodo-pueblo" data-sector="1" data-pueblo="Ambul" transform="translate(218, 245)"><circle r="4.5"/><text x="10" y="4">Ambul</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="1" data-pueblo="Villa de Pocho" transform="translate(192, 266)"><circle r="3.5"/><text x="-8" y="2" text-anchor="end">V. de Pocho</text></g>
+          <g class="nodo-pueblo" data-sector="1" data-pueblo="Panaholma" transform="translate(205, 272)"><circle r="5"/><text x="10" y="4">Panaholma</text></g>
+
+          <g class="nodo-pueblo" data-sector="2" data-pueblo="Villa Cura Brochero" transform="translate(228, 318)"><circle r="5"/><text x="-10" y="-4" text-anchor="end">V. Cura Brochero</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="San Lorenzo" transform="translate(252, 315)"><circle r="3.5"/><text x="8" y="4">San Lorenzo</text></g>
+          <g class="nodo-pueblo" data-sector="2" data-pueblo="Mina Clavero" transform="translate(235, 332)"><circle r="5"/><text x="-10" y="4" text-anchor="end">Mina Clavero</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="Nono" transform="translate(238, 352)"><circle r="3.5"/><text x="10" y="-2">Nono</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="Arroyo de los Patos" transform="translate(236, 366)"><circle r="3.5"/><text x="-10" y="2" text-anchor="end">Arroyo de los Patos</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="Las Calles" transform="translate(236, 376)"><circle r="3.5"/><text x="10" y="4">Las Calles</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="Las Rabonas" transform="translate(226, 392)"><circle r="3.5"/><text x="-10" y="3" text-anchor="end">Las Rabonas</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="La Cumbrecita" transform="translate(248, 386)"><circle r="3.5"/><text x="8" y="4">La Cumbrecita</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="Los Hornillos" transform="translate(222, 412)"><circle r="3.5"/><text x="-10" y="3" text-anchor="end">Los Hornillos</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="San Pedro" transform="translate(222, 430)"><circle r="3.5"/><text x="-10" y="3" text-anchor="end">San Pedro</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="Villa de las Rosas" transform="translate(222, 435)"><circle r="3"/><text x="8" y="4">V. de las Rosas</text></g>
+          <g class="nodo-pueblo" data-sector="2" data-pueblo="Villa Dolores" transform="translate(218, 452)"><circle r="4.5"/><text x="-10" y="3" text-anchor="end">V. Dolores</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="San José" transform="translate(212, 472)"><circle r="3.5"/><text x="-10" y="3" text-anchor="end">San José</text></g>
+          <g class="nodo-pueblo" data-sector="2" data-pueblo="San Javier y Yacanto" transform="translate(212, 492)"><circle r="4.5"/><text x="-10" y="3" text-anchor="end">San Javier / Yacanto</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="2" data-pueblo="La Población" transform="translate(208, 512)"><circle r="3.5"/><text x="-10" y="3" text-anchor="end">La Población</text></g>
+          <g class="nodo-pueblo" data-sector="2" data-pueblo="Luyaba" transform="translate(202, 524)"><circle r="4.5"/><text x="-10" y="3" text-anchor="end">Luyaba</text></g>
+          <g class="nodo-pueblo" data-sector="2" data-pueblo="La Paz" transform="translate(195, 538)"><circle r="5"/><text x="-10" y="4" text-anchor="end">La Paz</text></g>
+
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Copina" transform="translate(315, 298)"><circle r="5"/><text x="0" y="-9" text-anchor="middle">Copina</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="San Clemente" transform="translate(352, 312)"><circle r="4.5"/><text x="10" y="4">San Clemente</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Potrero de Garay" transform="translate(348, 338)"><circle r="3.5"/><text x="10" y="4">Potrero de Garay</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Ciudad Parque" transform="translate(368, 365)"><circle r="4.5"/><text x="10" y="2">V. Ciudad Parque</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Los Reartes" transform="translate(352, 385)"><circle r="3.5"/><text x="-8" y="-2" text-anchor="end">Los Reartes</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa General Belgrano" transform="translate(368, 388)"><circle r="5"/><text x="10" y="4">V. Gral. Belgrano</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Parque Calmayo" transform="translate(355, 412)"><circle r="3.5"/><text x="10" y="4">Parque Calmayo</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Santa Rosa de Calamuchita" transform="translate(345, 432)"><circle r="5"/><text x="-9" y="2" text-anchor="end">Santa Rosa Calamuchita</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Villa Yacanto" transform="translate(332, 458)"><circle r="3.5"/><text x="-8" y="3" text-anchor="end">V. Yacanto</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Villa del Dique" transform="translate(356, 472)"><circle r="3.5"/><text x="10" y="3">V. del Dique</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="San Ignacio" transform="translate(346, 482)"><circle r="3.5"/><text x="-8" y="3" text-anchor="end">San Ignacio</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Almafuerte" transform="translate(358, 492)"><circle r="4.5"/><text x="10" y="3">Almafuerte</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Villa Amancay" transform="translate(352, 502)"><circle r="3.5"/><text x="-8" y="3" text-anchor="end">V. Amancay</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Embalse" transform="translate(372, 512)"><circle r="5"/><text x="10" y="4">Embalse</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Villa Rumipal" transform="translate(355, 522)"><circle r="3.5"/><text x="-8" y="3" text-anchor="end">V. Rumipal</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="La Cruz" transform="translate(370, 536)"><circle r="4.5"/><text x="10" y="4">La Cruz</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Villa Quillinzo" transform="translate(355, 542)"><circle r="3.5"/><text x="-8" y="3" text-anchor="end">V. Quillinzo</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Las Caleras" transform="translate(362, 558)"><circle r="3.5"/><text x="10" y="4">Las Caleras</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="Villa Cañada del Sauce" transform="translate(345, 568)"><circle r="3.5"/><text x="-8" y="3" text-anchor="end">V. Cañada del Sauce</text></g>
+          <g class="nodo-pueblo activo" data-sector="3" data-pueblo="Villa Salto del Toledo" transform="translate(348, 586)"><circle r="6"/><text x="10" y="4">V. Salto del Toledo</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Río de los Sauces" transform="translate(335, 608)"><circle r="4.5"/><text x="10" y="4">Río de los Sauces</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="3" data-pueblo="El Cano" transform="translate(322, 624)"><circle r="3.5"/><text x="10" y="4">El Cano</text></g>
+
+          <g class="nodo-pueblo" data-sector="4" data-pueblo="Alpa Corral" transform="translate(285, 642)"><circle r="5"/><text x="10" y="4">Alpa Corral</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="4" data-pueblo="San Bartolomé" transform="translate(274, 658)"><circle r="3.5"/><text x="10" y="4">San Bartolomé</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="4" data-pueblo="Villa El Chacay" transform="translate(268, 668)"><circle r="3.5"/><text x="-10" y="2" text-anchor="end">V. El Chacay</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="4" data-pueblo="Las Tapias" transform="translate(268, 678)"><circle r="3.5"/><text x="10" y="4">Las Tapias</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="4" data-pueblo="Las Albahacas" transform="translate(264, 688)"><circle r="3.5"/><text x="-10" y="4" text-anchor="end">Las Albahacas</text></g>
+          <g class="nodo-pueblo punto-chico" data-sector="4" data-pueblo="Las Cañitas" transform="translate(262, 698)"><circle r="3.5"/><text x="10" y="4">Las Cañitas</text></g>
+          <g class="nodo-pueblo" data-sector="4" data-pueblo="Achiras" transform="translate(185, 725)"><circle r="5.5"/><text x="0" y="18" text-anchor="middle">Achiras</text></g>
+          <g class="nodo-pueblo" data-sector="4" data-pueblo="Río Cuarto" transform="translate(372, 725)"><circle r="5.5"/><text x="0" y="18" text-anchor="middle">Río Cuarto</text></g>
+        </svg>
+
+        <!-- 1. MAPA SECTOR 1 -->
+        <svg id="svg-mapa-1" viewBox="0 0 470 720" class="mapa-svg-completo oculto" aria-label="Mapa Sector 1">
+          <g fill="none" stroke="#0c2340" stroke-linecap="round" opacity="0.28">
+            <path d="M90,120 L155,78 L215,105 L275,70 L345,108" stroke-width="1.3"/>
+            <path d="M310,165 L368,132 L435,160" stroke-width="1.2"/>
+            <path d="M295,335 L355,298 L428,332" stroke-width="1.2"/>
+          </g>
+          <path d="M342,68 L295,102 L262,145 L228,192 L222,248 L210,305 L188,362 L195,418 L192,475 L168,530 M195,418 L125,418 M192,475 L125,475" fill="none" stroke="#0c2340" stroke-width="4.8" stroke-linecap="round"/>
+          <g transform="translate(172, 208)"><rect width="34" height="30" rx="7" fill="#fdf8ee" stroke="#0c2340" stroke-width="2.2"/><text x="17" y="20" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="13" fill="#0c2340">100</text></g>
+          <g transform="translate(310, 445)"><rect width="128" height="58" rx="8" fill="#fdf8ee" stroke="#0c2340" stroke-width="1.6"/><text x="64" y="29" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-weight="bold" font-size="22" fill="#0c2340">11</text><text x="64" y="47" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="13" fill="#0c2340">Localidades</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Cruz del Eje" transform="translate(342, 68)"><circle r="6.5"/><text x="14" y="5">Cruz del Eje</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Villa de Soto" transform="translate(262, 145)"><circle r="6"/><text x="14" y="5">V. de Soto</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="La Higuera" transform="translate(228, 192)"><circle r="6"/><text x="14" y="5">La Higuera</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="San Carlos Minas" transform="translate(222, 248)"><circle r="6"/><text x="14" y="5">San Carlos Minas</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Salsacate" transform="translate(210, 305)"><circle r="6"/><text x="14" y="5">Salsacate</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Taninga" transform="translate(188, 362)"><circle r="6"/><text x="14" y="5">Taninga</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Tala Cañada" transform="translate(195, 418)"><circle r="6"/><text x="14" y="5">Tala Cañada</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Las Palmas" transform="translate(125, 418)"><circle r="5.5"/><text x="-10" y="5" text-anchor="end">Las Palmas</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Ambul" transform="translate(192, 475)"><circle r="6"/><text x="14" y="5">Ambul</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Villa de Pocho" transform="translate(125, 475)"><circle r="5.5"/><text x="-10" y="5" text-anchor="end">V. de Pocho</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="1" data-pueblo="Panaholma" transform="translate(168, 530)"><circle r="6.5"/><text x="14" y="5">Panaholma</text></g>
+        </svg>
+
+        <!-- 2. MAPA SECTOR 2 -->
+        <svg id="svg-mapa-2" viewBox="0 0 470 740" class="mapa-svg-completo oculto" aria-label="Mapa Sector 2">
+          <g fill="none" stroke="#0c2340" stroke-linecap="round" opacity="0.28">
+            <path d="M55,135 L125,92 L185,120 L248,88 L302,118" stroke-width="1.3"/>
+            <path d="M310,385 L378,348 L448,382" stroke-width="1.2"/>
+          </g>
+          <path d="M312,62 L265,102 L228,136 L198,170 L185,202 L188,234 L182,266 L166,298 L156,330 L152,362 L156,394 L148,426 L150,458 L154,490 L152,522 L144,554 L132,586" fill="none" stroke="#0c2340" stroke-width="4.8" stroke-linecap="round"/>
+          <g transform="translate(120, 222)"><rect width="34" height="30" rx="7" fill="#fdf8ee" stroke="#0c2340" stroke-width="2.2"/><text x="17" y="20" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="13" fill="#0c2340">100</text></g>
+          <g transform="translate(310, 488)"><rect width="128" height="58" rx="8" fill="#fdf8ee" stroke="#0c2340" stroke-width="1.6"/><text x="64" y="29" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-weight="bold" font-size="22" fill="#0c2340">17</text><text x="64" y="47" text-anchor="middle" font-family="Lora, serif" font-style="italic" font-size="13" fill="#0c2340">Localidades</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Panaholma" transform="translate(312, 62)"><circle r="6"/><text x="14" y="5">Panaholma</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Mina Clavero" transform="translate(265, 102)"><circle r="6"/><text x="14" y="5">Mina Clavero</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Villa Cura Brochero" transform="translate(228, 136)"><circle r="6"/><text x="14" y="5">V. Cura Brochero</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Villa de las Rosas" transform="translate(198, 170)"><circle r="5.5"/><text x="14" y="5">V. de las Rosas</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="San Javier y Yacanto" transform="translate(185, 202)"><circle r="5.5"/><text x="14" y="5">San Javier</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="San Javier y Yacanto" transform="translate(188, 234)"><circle r="5.5"/><text x="14" y="5">Yacanto</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="La Población" transform="translate(182, 266)"><circle r="5.5"/><text x="14" y="5">La Población</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Luyaba" transform="translate(166, 298)"><circle r="5.5"/><text x="14" y="5">Luyaba</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="San Lorenzo" transform="translate(156, 330)"><circle r="5.5"/><text x="14" y="5">San Lorenzo</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Las Tapias" transform="translate(152, 362)"><circle r="5.5"/><text x="14" y="5">Las Tapias</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Las Cañitas" transform="translate(156, 394)"><circle r="5.5"/><text x="14" y="5">Las Cañitas</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Los Hornillos" transform="translate(148, 426)"><circle r="5.5"/><text x="14" y="5">Los Hornillos</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="San Vicente" transform="translate(150, 458)"><circle r="5.5"/><text x="14" y="5">San Vicente</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Villa Sarmiento" transform="translate(154, 490)"><circle r="5.5"/><text x="14" y="5">V. Sarmiento</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="San Pedro" transform="translate(152, 522)"><circle r="5.5"/><text x="14" y="5">San Pedro</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="Villa Dolores" transform="translate(144, 554)"><circle r="6"/><text x="14" y="5">V. Dolores</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="2" data-pueblo="La Paz" transform="translate(132, 586)"><circle r="6.5"/><text x="14" y="5">La Paz</text></g>
+        </svg>
+
+        <!-- 3. MAPA SECTOR 3 -->
+        <svg id="svg-mapa-3" viewBox="0 0 470 760" class="mapa-svg-completo oculto" aria-label="Mapa Sector 3">
+          <g fill="none" stroke="#0c2340" stroke-linecap="round" opacity="0.28">
+            <path d="M295,68 L355,34 L405,62 L455,38" stroke-width="1.3"/>
+            <path d="M315,126 L375,92 L445,124" stroke-width="1.2"/>
+          </g>
+          <g transform="translate(132, 232)"><rect width="46" height="40" rx="10" fill="#fdf8ee" stroke="#0c2340" stroke-width="2.2"/><text x="23" y="16" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" font-size="9" fill="#0c2340">RUTA</text><text x="23" y="33" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="16" fill="#0c2340">100</text></g>
+          <g transform="translate(22, 655)"><rect width="178" height="48" rx="10" fill="#fdf8ee" stroke="#0c2340" stroke-width="1.6"/><text x="89" y="21" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="13" fill="#0c2340">📍 21 localidades</text><text x="89" y="39" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="13" fill="#0c2340">del sector</text></g>
+          <path d="M242,48 L236,74 L252,100 L258,126 L242,152 L256,178 L254,204 L238,230 L250,256 L238,282 L236,308 L222,334 L214,360 L202,386 L194,412 L188,438 L178,464 L166,490 L162,516 L166,542 L172,568 L188,594" fill="none" stroke="#0c2340" stroke-width="4.6" stroke-linecap="round"/>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Copina" transform="translate(242, 48)"><circle r="5.5"/><text x="12" y="4">Copina</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="San Lorenzo" transform="translate(236, 74)"><circle r="5"/><text x="12" y="4">San Lorenzo</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="San Clemente" transform="translate(252, 100)"><circle r="5"/><text x="12" y="4">San Clemente</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Potrero de Garay" transform="translate(258, 126)"><circle r="5"/><text x="12" y="4">Potrero de Garay</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Los Reartes" transform="translate(242, 152)"><circle r="5"/><text x="12" y="4">Los Reartes</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Ciudad Parque" transform="translate(256, 178)"><circle r="5"/><text x="12" y="4">V. Ciudad Parque</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa General Belgrano" transform="translate(254, 204)"><circle r="5.5"/><text x="12" y="4">V. Gral. Belgrano</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Parque Calmayo" transform="translate(238, 230)"><circle r="5"/><text x="12" y="4">Parque Calmayo</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Santa Rosa de Calamuchita" transform="translate(250, 256)"><circle r="5.5"/><text x="12" y="4">Santa Rosa Calamuchita</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Yacanto" transform="translate(238, 282)"><circle r="5"/><text x="12" y="4">V. Yacanto</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="San Ignacio" transform="translate(236, 308)"><circle r="5"/><text x="12" y="4">San Ignacio</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Amboy" transform="translate(222, 334)"><circle r="5"/><text x="12" y="4">Amboy</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Amancay" transform="translate(214, 360)"><circle r="5"/><text x="12" y="4">V. Amancay</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Rumipal" transform="translate(202, 386)"><circle r="5"/><text x="12" y="4">V. Rumipal</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa del Dique" transform="translate(194, 412)"><circle r="5"/><text x="12" y="4">V. del Dique</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Almafuerte" transform="translate(188, 438)"><circle r="5"/><text x="12" y="4">Almafuerte</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Embalse" transform="translate(178, 464)"><circle r="5.5"/><text x="12" y="4">Embalse</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Quillinzo" transform="translate(166, 490)"><circle r="5"/><text x="12" y="4">V. Quillinzo</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="La Cruz" transform="translate(162, 516)"><circle r="5"/><text x="12" y="4">La Cruz</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Las Caleras" transform="translate(166, 542)"><circle r="5"/><text x="12" y="4">Las Caleras</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Salto del Toledo" transform="translate(172, 568)"><circle r="6"/><text x="12" y="4">V. Salto del Toledo</text></g>
+          <g class="nodo-pueblo" data-sector="3" data-pueblo="Villa Cañada del Sauce" transform="translate(188, 594)"><circle r="5"/><text x="12" y="4">V. Cañada del Sauce</text></g>
+        </svg>
+
+        <!-- 4. MAPA SECTOR 4 -->
+        <svg id="svg-mapa-4" viewBox="0 0 470 720" class="mapa-svg-completo oculto" aria-label="Mapa Sector 4">
+          <g fill="none" stroke="#0c2340" stroke-linecap="round" opacity="0.28">
+            <path d="M95,155 L145,122 L195,148" stroke-width="1.2"/>
+            <path d="M265,455 L322,422 L385,450" stroke-width="1.2"/>
+          </g>
+          <g transform="translate(55, 250)"><rect width="48" height="44" rx="11" fill="#fdf8ee" stroke="#0c2340" stroke-width="2.2"/><text x="24" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" font-size="9.5" fill="#0c2340">RUTA</text><text x="24" y="35" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="17" fill="#0c2340">100</text></g>
+          <g transform="translate(310, 62)">
+            <rect width="146" height="315" rx="14" fill="#fdf8ee" stroke="#0c2340" stroke-width="1.8"/>
+            <text x="73" y="25" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="13" fill="#0c2340">📍 Localidades</text>
+            <text x="73" y="41" text-anchor="middle" font-family="Lora, serif" font-weight="bold" font-size="13" fill="#0c2340">del sector</text>
+            <line x1="12" y1="50" x2="134" y2="50" stroke="#0c2340" stroke-width="1.2"/>
+            <g font-family="Lora, serif" font-size="11" font-weight="600" fill="#0c2340">
+              <text x="16" y="70">• Las Caleras</text><text x="16" y="89">• V. Salto</text><text x="24" y="102">del Toledo</text>
+              <text x="16" y="121">• Río de los Sauces</text><text x="16" y="140">• El Cano</text><text x="16" y="159">• Alpa Corral</text>
+              <text x="16" y="178">• San Bartolomé</text><text x="16" y="197">• Las Tapias</text><text x="16" y="216">• Las Cañitas</text>
+              <text x="16" y="235">• V. El Chacay</text><text x="16" y="254">• Las Albahacas</text><text x="16" y="273">• Achiras</text><text x="16" y="292">• Río Cuarto</text>
+            </g>
+          </g>
+          <path d="M188,65 L196,102 L192,138 L182,174 L176,210 L170,246 L170,282 L166,318 L156,354 L152,390 L152,435 L115,455 L58,492 M152,435 L195,455 L220,492 L285,498" fill="none" stroke="#0c2340" stroke-width="4.8" stroke-linecap="round"/>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Las Caleras" transform="translate(188, 65)"><circle r="6"/><text x="12" y="5">Las Caleras</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Villa Salto del Toledo" transform="translate(196, 102)"><circle r="6"/><text x="12" y="5">V. Salto del Toledo</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Río de los Sauces" transform="translate(192, 138)"><circle r="6"/><text x="12" y="5">Río de los Sauces</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="El Cano" transform="translate(182, 174)"><circle r="6"/><text x="12" y="5">El Cano</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Alpa Corral" transform="translate(176, 210)"><circle r="6"/><text x="12" y="5">Alpa Corral</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="San Bartolomé" transform="translate(170, 246)"><circle r="6"/><text x="12" y="5">San Bartolomé</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Las Tapias" transform="translate(170, 282)"><circle r="6"/><text x="12" y="5">Las Tapias</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Las Cañitas" transform="translate(166, 318)"><circle r="6"/><text x="12" y="5">Las Cañitas</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Villa El Chacay" transform="translate(156, 354)"><circle r="6"/><text x="12" y="5">V. El Chacay</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Las Albahacas" transform="translate(152, 390)"><circle r="6"/><text x="12" y="5">Las Albahacas</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Achiras" transform="translate(58, 492)"><circle r="6.5"/><text x="12" y="5">Achiras</text></g>
+          <g class="nodo-pueblo mapa-sector-grande" data-sector="4" data-pueblo="Río Cuarto" transform="translate(285, 498)"><circle r="6.5"/><text x="12" y="5">Río Cuarto</text></g>
+        </svg>
+      </div>
+    </div>
+
+    <section id="detalle-pueblo-seleccionado" class="panel-pueblo-detalle">
+      <div class="cabecera-pueblo">
+        <div>
+          <span id="pueblo-sector-badge" class="badge-sector">Sector 3 • Altas Cumbres y Calamuchita</span>
+          <h3 id="pueblo-titulo">Villa Salto del Toledo</h3>
+        </div>
+        <span id="contador-lugares" class="pill-contador">0 recomendados</span>
+      </div>
+
+      <div id="bloque-sellado-localidad" class="caja-sellado-pueblo"></div>
+
+      <div class="dos-columnas-pueblo">
+        <div class="columna-bloque">
+          <h4 class="titulo-bloque-cat titulo-imperdibles">🌲 Lugares Imperdibles (Paisajes y Naturaleza)</h4>
+          <div id="lista-imperdibles-pueblo"></div>
+        </div>
+        <div class="columna-bloque">
+          <h4 class="titulo-bloque-cat titulo-comercios">🏪 Comercios Adheridos (Beneficios Pasaporte)</h4>
+          <div id="lista-comercios-pueblo"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="todos-los-lugares" class="seccion-guia-completa">
+    <div class="encabezado-seccion">
+      <h2>Guía Completa de Localidades y Comercios</h2>
+      <p>Buscá cualquier localidad (ej: <em>Santa Rosa de Calamuchita</em>) o tocá una ficha para ver fotos, detalles y beneficios.</p>
+
+      <div class="buscador-pueblo-bar">
+        <input type="text" id="buscador-lugares" list="datalist-pueblos-publico" class="input-buscador" placeholder="🔍 Escribí una localidad (ej: Santa Rosa de Calamuchita) o comercio..." />
+        <datalist id="datalist-pueblos-publico"></datalist>
+        <button type="button" id="btn-buscar-pueblo-ejecutar" class="btn-azul">Buscar localidad</button>
+        <button type="button" id="btn-limpiar-busqueda" class="btn-borde-oscuro">Ver todos</button>
+      </div>
+
+      <div class="filtros-dobles">
+        <button class="btn-filtro-tipo activo" data-tipo="todos">Ver Todo</button>
+        <button class="btn-filtro-tipo" data-tipo="imperdible">🌲 Lugares Imperdibles</button>
+        <button class="btn-filtro-tipo" data-tipo="comercio">🏪 Comercios Adheridos</button>
+      </div>
+
+      <div id="barra-subrubros" class="subfiltros-comercios"></div>
+    </div>
+
+    <div id="grilla-general" class="grilla-cards"></div>
+  </section>
+
+  <section id="seccion-sellado" class="seccion-bloque-extra">
+    <div class="caja-seccion-especial">
+      <div class="encabezado-seccion">
+        <h2>📍 Puntos Oficiales de Sellado</h2>
+        <p>Lugares oficiales donde podés estampar el sello de cada localidad en tu Pasaporte Ruta 100.</p>
+      </div>
+      <div id="lista-puntos-sellado-general" class="grid-dos-columnas"></div>
+    </div>
+  </section>
+
+  <section id="seccion-comprar-pasaporte" class="seccion-bloque-extra">
+    <div class="caja-seccion-especial">
+      <div class="encabezado-seccion">
+        <h2>📘 Dónde comprar el Pasaporte Físico</h2>
+        <p>Conseguí tu libreta impresa en los puntos oficiales autorizados a lo largo de la ruta.</p>
+      </div>
+      <div id="caja-compra-online-pasaporte" style="background:linear-gradient(135deg,#0c2340 0%,#163a66 100%); color:#fff; padding:1.4rem; border-radius:14px; margin-bottom:1.4rem; border:2px solid #c6923a; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <div style="flex:1; min-width:240px;">
+          <span style="background:#c6923a; color:#0c2340; font-weight:800; font-size:0.75rem; padding:0.25rem 0.65rem; border-radius:99px; text-transform:uppercase;">📦 Envío a todo el país</span>
+          <h4 id="compra-online-titulo" style="font-family:'Lora',serif; font-size:1.3rem; margin:0.45rem 0 0.25rem; color:#fff;">Comprá tu Pasaporte Físico Online</h4>
+          <p id="compra-online-desc" style="font-size:0.92rem; color:#e2e8f0; margin:0;">Pedilo directamente por Mercado Libre o coordiná el envío para empezar a juntar tus sellos en toda la Ruta 100.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+          <a id="btn-comprar-mercadolibre" href="https://www.mercadolibre.com.ar" target="_blank" rel="noopener" style="background:#ffe600; color:#0c2340; font-weight:800; text-decoration:none; padding:0.75rem 1.2rem; border-radius:10px; display:inline-flex; align-items:center; gap:0.4rem; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+            🛒 Comprar en Mercado Libre
+          </a>
+          <a id="btn-comprar-whatsapp" href="https://wa.me/5493510000000?text=Hola!%20Quiero%20comprar%20el%20Pasaporte%20F%C3%ADsico%20Ruta%20100" target="_blank" rel="noopener" style="background:#25d366; color:#fff; font-weight:700; text-decoration:none; padding:0.75rem 1.1rem; border-radius:10px; display:inline-flex; align-items:center; gap:0.4rem;">
+            💬 Pedir directo
+          </a>
+        </div>
+      </div>
+      <div id="lista-puntos-venta-pasaporte" class="grid-dos-columnas"></div>
+    </div>
+  </section>
+
+  <section id="seccion-adhesion-comercios" class="seccion-bloque-extra">
+    <div class="caja-seccion-especial">
+      <div class="grid-dos-columnas">
+        <div>
+          <span class="badge-sector">RED OFICIAL DE COMERCIOS</span>
+          <h2 id="adhesion-titulo-publico" style="font-family:'Lora',serif; font-size:1.85rem; margin:0.4rem 0 0.8rem;">Sumá tu comercio a Pasaporte Ruta 100</h2>
+          <p id="adhesion-texto-publico" style="color:#1e293b; margin-bottom:1rem; white-space:pre-line;">Formá parte del circuito turístico de los 536 km de Córdoba. Los viajeros encuentran tu establecimiento en el mapa interactivo y en la guía oficial ofreciendo un beneficio exclusivo al mencionar «Pasaporte Ruta 100».</p>
+          <div class="caja-beneficio">
+            ✉️ Las solicitudes llegan directo a nuestro correo oficial: <strong><a href="mailto:pasaporteruta100@gmail.com" style="color:inherit; text-decoration:underline;">pasaporteruta100@gmail.com</a></strong>
+          </div>
+        </div>
+
+        <div style="background:#fff; padding:1.3rem; border-radius:14px; border:1.5px solid #dfd1b5;">
+          <h3 style="font-family:'Lora',serif; margin-bottom:0.8rem;">Formulario de Solicitud de Adhesión</h3>
+          <iframe name="iframe-oculto-formsubmit" id="iframe-oculto-formsubmit" style="display:none;"></iframe>
+          <form id="form-solicitud-comercio" action="https://formsubmit.co/pasaporteruta100@gmail.com" method="POST" enctype="multipart/form-data" target="iframe-oculto-formsubmit">
+            <input type="hidden" name="_subject" value="Nueva Solicitud de Adhesión — Pasaporte Ruta 100" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+
+            <label style="font-weight:700; font-size:0.85rem;">Nombre del Comercio / Emprendimiento</label>
+            <input type="text" id="sol-comercio" name="Comercio" class="campo-form" required />
+
+            <label style="font-weight:700; font-size:0.85rem;">Localidad y Sector</label>
+            <input type="text" id="sol-localidad" name="Localidad" class="campo-form" placeholder="Ej: Santa Rosa de Calamuchita" required />
+
+            <label style="font-weight:700; font-size:0.85rem;">Rubro</label>
+            <input type="text" id="sol-rubro" name="Rubro" class="campo-form" placeholder="Ej: Gastronomía / Alojamiento" required />
+
+            <label style="font-weight:700; font-size:0.85rem;">Correo o WhatsApp de contacto</label>
+            <input type="text" id="sol-contacto" name="Contacto" class="campo-form" placeholder="Ej: 351... o correo@..." required />
+
+            <label id="sol-label-p1" style="font-weight:700; font-size:0.85rem;">¿Qué beneficio ofrecerías a quienes mencionen Pasaporte Ruta 100?</label>
+            <textarea id="sol-p1" name="Beneficio_Ofrecido" rows="2" class="campo-form" required></textarea>
+
+            <label id="sol-label-p2" style="font-weight:700; font-size:0.85rem;">Dirección, Código Postal y horarios de atención</label>
+            <textarea id="sol-p2" name="Direccion_Horarios" placeholder="Dirección, Código Postal y horarios (Obligatorio)" rows="2" class="campo-form" required></textarea>
+
+            <label style="font-weight:700; font-size:0.85rem;">📸 Fotos del local o archivo de presentación (opcional)</label>
+            <input type="file" id="sol-archivos" name="attachment" accept="image/*,.pdf,.doc,.docx" multiple class="campo-form" />
+            <small id="sol-archivos-info" style="display:block; margin-top:-0.5rem; margin-bottom:0.8rem; color:#475569; font-size:0.78rem;">Podés adjuntar imágenes de tu local, fachada, productos o folleto en PDF.</small>
+
+            <button type="submit" id="btn-enviar-solicitud" class="btn-dorado" style="width:100%;">Enviar Solicitud al Correo del Proyecto</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones-viajeros" class="seccion-bloque-extra">
+    <div class="encabezado-seccion">
+      <h2>Libro de Visitas — Opiniones de Viajeros</h2>
+      <p>Contanos tu experiencia recorriendo la Ruta 100 o qué te pareció nuestro pasaporte digital.</p>
+      <div class="resumen-estrellas-box">
+        <span class="estrellas-doradas">★★★★★</span>
+        <span id="promedio-estrellas-texto">5.0 / 5 • Opiniones verificadas</span>
+      </div>
+    </div>
+
+    <div class="layout-resenas">
+      <div class="form-resena-card">
+        <h3 style="font-family:'Lora',serif; margin-bottom:0.4rem;">✍️ Dejá tu calificación</h3>
+        <p style="font-size:0.86rem; color:#475569; margin-bottom:0.8rem;">Seleccioná las estrellas y escribí tu comentario. Se publicará apenas sea aprobado por el equipo.</p>
+        <form id="form-nueva-resena">
+          <label style="font-weight:700; font-size:0.85rem;">¿Cuántas estrellas nos das? (Obligatorio)</label>
+          <div class="selector-estrellas" id="selector-estrellas">
+            <button type="button" class="estrella-btn" data-val="1">★</button>
+            <button type="button" class="estrella-btn" data-val="2">★</button>
+            <button type="button" class="estrella-btn" data-val="3">★</button>
+            <button type="button" class="estrella-btn" data-val="4">★</button>
+            <button type="button" class="estrella-btn" data-val="5">★</button>
+          </div>
+          <input type="hidden" id="r-estrellas" value="0" />
+
+          <label style="font-weight:700; font-size:0.85rem;">Tu Nombre</label>
+          <input type="text" id="r-nombre" class="campo-form" placeholder="Ej: Laura Gómez" required />
+
+          <label style="font-weight:700; font-size:0.85rem;">Ciudad / Provincia (opcional)</label>
+          <input type="text" id="r-ciudad" class="campo-form" placeholder="Ej: Córdoba Capital" />
+
+          <label style="font-weight:700; font-size:0.85rem;">Tu Comentario</label>
+          <textarea id="r-comentario" rows="3" class="campo-form" placeholder="Contanos qué lugar te gustó más..." required></textarea>
+
+          <button type="submit" id="btn-enviar-resena" class="btn-dorado" style="width:100%;">Enviar Opinión</button>
+        </form>
+      </div>
+
+      <div id="grilla-opiniones" class="grilla-opiniones"></div>
+    </div>
+  </section>
+
+  <footer class="pie-pagina">
+    <p><strong>Pasaporte Ruta 100</strong> — <em>¡Siempre un pueblo más!</em> • 536 km • Córdoba, Argentina</p>
+    <div class="redes-footer">
+      <a href="https://www.instagram.com/pasaporteruta100" target="_blank" rel="noopener" class="btn-red">📸 Instagram: @pasaporteruta100</a>
+      <a href="mailto:pasaporteruta100@gmail.com" class="btn-red">✉️ Correo: pasaporteruta100@gmail.com</a>
+    </div>
+    <button id="btn-abrir-admin" type="button" style="background:none; border:none; color:#cbd5e1; cursor:pointer; font-size:0.78rem; opacity:0.35; padding:0.3rem;" onclick="abrirAdminSeguro()">Buen viaje 🌿</button>
+  </footer>
+
+  <!-- MODAL FICHERO COMPLETO AMPLIADO -->
+  <div id="modal-fichero" class="modal-fondo oculto">
+    <div class="fichero-modal-caja">
+      <button id="btn-cerrar-fichero" type="button" class="btn-cerrar" style="position:absolute; top:12px; right:12px;">✕</button>
+      <div class="fichero-galeria-principal">
+        <button id="btn-foto-prev" type="button" class="btn-nav-foto prev">‹</button>
+        <img id="fichero-img-principal" src="" alt="Foto del lugar" />
+        <button id="btn-foto-next" type="button" class="btn-nav-foto next">›</button>
+      </div>
+      <div id="fichero-miniaturas" class="fichero-miniaturas"></div>
+      <div class="fichero-cuerpo">
+        <span id="fichero-badge" class="badge-sector">Sector</span>
+        <span id="fichero-subtitulo" class="item-rubro" style="margin-left:0.5rem;">Pueblo • Rubro</span>
+        <h3 id="fichero-titulo" class="fichero-titulo">Título</h3>
+        <p id="fichero-descripcion" class="fichero-descripcion">Descripción</p>
+        <div id="fichero-beneficio" class="fichero-beneficio-destacado">Beneficio</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.7rem; justify-content:space-between; align-items:center;">
+          <a href="https://www.instagram.com/pasaporteruta100" target="_blank" rel="noopener" class="btn-azul">📸 Seguir en Instagram @pasaporteruta100</a>
+          <button id="fichero-btn-editar-rapido" type="button" class="btn-dorado oculto">✏️ Editar / Agregar o sacar fotos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMINISTRADOR COMPLETO -->
+  <div id="modal-admin" class="modal-fondo oculto">
+    <div class="modal-caja">
+      <div class="modal-header">
+        <h3 id="titulo-modal-admin">Panel de Administración — Ruta 100</h3>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <button type="button" id="btn-cerrar-sesion-modal" class="btn-cerrar-sesion-barra oculto">🚪 Cerrar Sesión</button>
+          <button type="button" id="btn-cerrar-admin" onclick="cerrarAdminSeguro()" class="btn-cerrar">✕</button>
+        </div>
+      </div>
+
+      <div id="admin-login">
+        <p style="margin-bottom:0.8rem;">Ingresá tu contraseña de administrador:</p>
+        <input type="password" id="input-clave-admin" class="campo-form" placeholder="Contraseña" />
+        <button type="button" id="btn-ingresar-admin" onclick="ingresarAdminSeguro()" class="btn-dorado" style="width:100%;">Entrar al Panel</button>
+      </div>
+
+      <div id="admin-panel-contenido" class="oculto">
+        <div class="tabs-admin">
+          <button type="button" class="tab-admin-btn activo" data-admintab="lugares">🏪 Comercios y Lugares</button>
+          <button type="button" class="tab-admin-btn" data-admintab="pueblos-rubros">📍 Localidades y Rubros</button>
+          <button type="button" class="tab-admin-btn" data-admintab="sellado-venta">📘 Sellado y Venta Pasaporte</button>
+          <button type="button" class="tab-admin-btn" data-admintab="adhesion-resenas">✉️ Adhesiones y Opiniones</button>
+        </div>
+
+        <!-- TAB 1: COMERCIOS Y LUGARES -->
+        <div id="admintab-lugares" class="panel-tab-admin">
+          <form id="form-nuevo-lugar">
+            <input type="hidden" id="f-docid-editando" value="" />
+            <div class="grid-form">
+              <div>
+                <label>Categoría Principal</label>
+                <select id="f-tipo" class="campo-form" required>
+                  <option value="imperdible">🌲 Lugar Imperdible (Paisaje / Naturaleza)</option>
+                  <option value="comercio" selected>🏪 Comercio Adherido</option>
+                </select>
+              </div>
+              <div id="contenedor-subrubro">
+                <label>Rubro del Comercio</label>
+                <select id="f-rubro" class="campo-form"></select>
+                <input type="text" id="f-rubro-personalizado" class="campo-form oculto" placeholder="Escribí el nuevo rubro (ej: Artesanías)" />
+              </div>
+            </div>
+
+            <div class="grid-form">
+              <div>
+                <label>Sector de la Ruta</label>
+                <select id="f-sector" class="campo-form" required>
+                  <option value="1">Sector 1: Noroeste Serrano</option>
+                  <option value="2">Sector 2: Valle de Traslasierra</option>
+                  <option value="3" selected>Sector 3: Altas Cumbres y Calamuchita</option>
+                  <option value="4">Sector 4: Sur Serrano</option>
+                </select>
+              </div>
+              <div>
+                <label>Localidad / Pueblo</label>
+                <input type="text" list="lista-localidades-v" placeholder="Escribí o elegí la localidad..." class="campo-form" id="f-pueblo" required />
+              </div>
+            </div>
+
+            <label>Nombre del Lugar o Comercio</label>
+            <input type="text" id="f-nombre" class="campo-form" placeholder="Ej: Cabañas Cielo Azul" required />
+
+            <label>📸 Fotos (podés elegir varias juntas; si editás, se suman a las existentes)</label>
+            <input type="file" id="f-foto-archivo" accept="image/*" multiple class="campo-form" />
+            <div id="contenedor-fotos-nuevas" class="oculto" style="margin-bottom:0.8rem;">
+              <small style="font-weight:700; color:#2d5a3c;">Fotos nuevas listas para subir:</small>
+              <div id="grilla-fotos-nuevas" class="grilla-fotos-admin"></div>
+            </div>
+            <div id="contenedor-fotos-actuales" class="oculto">
+              <small style="font-weight:700;">Fotos guardadas actualmente (tocá ✕ para quitar una):</small>
+              <div id="grilla-fotos-actuales" class="grilla-fotos-admin"></div>
+            </div>
+
+            <label>✍️ Descripción / Reseña</label>
+            <textarea id="f-opinion" rows="3" class="campo-form" required></textarea>
+
+            <label>🎁 Beneficio exclusivo (o dato clave)</label>
+            <input type="text" id="f-beneficio" class="campo-form" placeholder="Ej: 15% OFF mencionando Pasaporte Ruta 100" required />
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <button type="button" id="btn-guardar-publicar" class="btn-dorado" style="flex:1;">🚀 Guardar y Publicar</button>
+              <button type="button" id="btn-guardar-borrador" class="btn-azul" style="flex:1;">💾 Guardar Borrador (Oculto)</button>
+              <button type="button" id="btn-cancelar-edicion" class="btn-borde-oscuro oculto">Cancelar</button>
+            </div>
+          </form>
+
+          <hr style="margin:1.3rem 0; border:0; border-top:1px solid #d8c7a3;" />
+          <h4 style="margin-bottom:0.6rem;">Publicaciones y Borradores:</h4>
+          <div id="lista-admin-gestion" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+        </div>
+
+        <!-- TAB 2: LOCALIDADES Y RUBROS -->
+        <div id="admintab-pueblos-rubros" class="panel-tab-admin oculto">
+          <h4 style="margin-bottom:0.5rem;">➕ Agregar Nueva Localidad Permanente</h4>
+          <form id="form-nueva-localidad" class="grid-form">
+            <input type="text" id="np-nombre" class="campo-form" placeholder="Nombre de la localidad" required />
+            <select id="np-sector" class="campo-form" required>
+              <option value="1">Sector 1: Noroeste Serrano</option>
+              <option value="2">Sector 2: Valle de Traslasierra</option>
+              <option value="3" selected>Sector 3: Altas Cumbres y Calamuchita</option>
+              <option value="4">Sector 4: Sur Serrano</option>
+            </select>
+            <button type="submit" class="btn-dorado" style="grid-column:1/-1;">Guardar Localidad en el Sistema</button>
+          </form>
+
+          <hr style="margin:1.2rem 0; border:0; border-top:1px solid #d8c7a3;" />
+          <h4 style="margin-bottom:0.5rem;">➕ Crear Nuevo Rubro de Comercios</h4>
+          <form id="form-nuevo-rubro" style="display:flex; gap:0.5rem;">
+            <input type="text" id="nr-nombre" class="campo-form" placeholder="Ej: Artesanías / Excursiones / Bodegas" required style="margin:0;" />
+            <button type="submit" class="btn-azul">Agregar Rubro</button>
+          </form>
+          <div id="lista-rubros-admin" style="margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+        </div>
+
+        <!-- TAB 3: SELLADO Y VENTA PASAPORTE -->
+        <div id="admintab-sellado-venta" class="panel-tab-admin oculto">
+          <h4 style="margin-bottom:0.5rem;">📍 Cargar / Editar Punto Oficial de Sellado</h4>
+          <form id="form-punto-sellado">
+            <input type="hidden" id="ps-docid-edit" value="" />
+            <div class="grid-form">
+              <select id="ps-sector" class="campo-form">
+                <option value="1">Sector 1: Noroeste Serrano</option>
+                <option value="2">Sector 2: Valle de Traslasierra</option>
+                <option value="3" selected>Sector 3: Altas Cumbres y Calamuchita</option>
+                <option value="4">Sector 4: Sur Serrano</option>
+              </select>
+              <input type="text" id="ps-pueblo" list="lista-localidades-v" class="campo-form" placeholder="Localidad (ej: Santa Rosa de Calamuchita)" required />
+            </div>
+            <input type="text" id="ps-comercio" class="campo-form" placeholder="Nombre del comercio o oficina donde se sella" required />
+            <input type="text" id="ps-direccion" class="campo-form" placeholder="Dirección exacta y referencia para ubicarlo" required />
+            <div style="display:flex; gap:0.5rem;">
+              <button type="submit" id="btn-submit-sellado" class="btn-dorado" style="flex:1;">Guardar Punto de Sellado</button>
+              <button type="button" id="btn-cancel-sellado" class="btn-borde-oscuro oculto">Cancelar</button>
+            </div>
+          </form>
+          <div id="lista-admin-sellado" style="margin:0.8rem 0 1.4rem; display:flex; flex-direction:column; gap:0.45rem;"></div>
+
+          <hr style="margin:1.2rem 0; border:0; border-top:1px solid #d8c7a3;" />
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:1rem; margin-bottom:1.2rem;">
+            <h4 style="margin:0 0 0.5rem; color:#0c2340;">🛒 Configurar Venta Online (Mercado Libre / WhatsApp)</h4>
+            <form id="form-config-venta-online" style="display:grid; gap:0.4rem;">
+              <input type="text" id="cfg-vo-titulo" class="campo-form" placeholder="Título (ej: Comprá tu Pasaporte Físico Online)" />
+              <input type="text" id="cfg-vo-desc" class="campo-form" placeholder="Descripción y precio (ej: $15.000 • Envío a todo el país)" />
+              <input type="url" id="cfg-vo-ml" class="campo-form" placeholder="Link de Mercado Libre o Mercado Pago (https://...)" />
+              <input type="text" id="cfg-vo-wa" class="campo-form" placeholder="WhatsApp para pedidos (ej: 5493546123456)" />
+              <button type="submit" class="btn-azul">💾 Guardar Links de Compra Online</button>
+            </form>
+          </div>
+
+          <h4 style="margin-bottom:0.5rem;">📘 Cargar / Editar Punto de Venta Físico</h4>
+          <form id="form-punto-venta">
+            <input type="hidden" id="pv-docid-edit" value="" />
+            <div class="grid-form">
+              <input type="text" id="pv-pueblo" list="lista-localidades-v" class="campo-form" placeholder="Localidad" required />
+              <select id="pv-estado" class="campo-form">
+                <option value="disponible">✅ Ejemplares disponibles</option>
+                <option value="agotado">⚠️ Temporalmente agotados</option>
+              </select>
+            </div>
+            <input type="text" id="pv-lugar" class="campo-form" placeholder="Nombre del local o punto de venta" required />
+            <input type="text" id="pv-direccion" class="campo-form" placeholder="Dirección y horarios" required />
+            <div style="display:flex; gap:0.5rem;">
+              <button type="submit" id="btn-submit-venta" class="btn-azul" style="flex:1;">Guardar Punto de Venta</button>
+              <button type="button" id="btn-cancel-venta" class="btn-borde-oscuro oculto">Cancelar</button>
+            </div>
+          </form>
+          <div id="lista-admin-venta" style="margin-top:0.8rem; display:flex; flex-direction:column; gap:0.45rem;"></div>
+        </div>
+
+        <!-- TAB 4: ADHESIONES Y OPINIONES -->
+        <div id="admintab-adhesion-resenas" class="panel-tab-admin oculto">
+          <h4 style="margin-bottom:0.5rem;">✏️ Editar Textos y Preguntas de Adhesión de Comercios</h4>
+          <form id="form-config-adhesion">
+            <label>Título de la sección para comercios</label>
+            <input type="text" id="cfg-adh-titulo" class="campo-form" required />
+            <label>Texto informativo</label>
+            <textarea id="cfg-adh-texto" rows="3" class="campo-form" required></textarea>
+            <label>Pregunta 1 del formulario</label>
+            <input type="text" id="cfg-adh-p1" class="campo-form" required />
+            <label>Pregunta 2 del formulario</label>
+            <input type="text" id="cfg-adh-p2" class="campo-form" required />
+            <button type="submit" class="btn-dorado" style="width:100%;">Guardar Textos del Formulario</button>
+          </form>
+
+          <hr style="margin:1.3rem 0; border:0; border-top:1px solid #d8c7a3;" />
+          <h4 style="margin-bottom:0.5rem;">⭐ Moderación de Opiniones de Viajeros (Aprobar o Borrar):</h4>
+          <div id="lista-admin-resenas" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN SÍ / NO -->
+  <div id="modal-confirmar-pub" class="modal-fondo oculto" style="z-index: 150;">
+    <div class="modal-caja" style="max-width: 440px; text-align: center; padding: 1.8rem 1.5rem;">
+      <div style="font-size: 2.4rem; margin-bottom: 0.4rem;">📢</div>
+      <h3 id="confirm-pub-titulo" style="font-family: 'Lora', serif; font-size: 1.45rem; margin-bottom: 0.6rem; color: #0c2340;">¿Querés publicar este lugar?</h3>
+      <p id="confirm-pub-detalle" style="font-size: 0.94rem; color: #334155; margin-bottom: 1.4rem;"></p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center;">
+        <button type="button" id="btn-confirmar-si" class="btn-dorado" style="flex: 1; font-size: 0.96rem;">✅ Sí, confirmar</button>
+        <button type="button" id="btn-confirmar-no" class="btn-borde-oscuro" style="flex: 1; font-size: 0.96rem;">❌ No, volver</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=supabase2026"></script>
+</body>
+</html>
